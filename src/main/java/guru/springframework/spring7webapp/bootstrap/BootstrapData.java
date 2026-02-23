@@ -49,20 +49,26 @@ public class BootstrapData implements CommandLineRunner {
         sydneySaved.getBooks().add(nlfSaved);
         rodSaved.getBooks().add(noEJBSaved);
 
-        authorRepo.save(sydneySaved);
-        authorRepo.save(rodSaved);
-
-        System.out.println("In Bootstrap");
-        System.out.println("Author Count: " + authorRepo.count());
-        System.out.println("Book Count: " + bookRepo.count());
-
         Publisher publisher = new Publisher();
         publisher.setPublisherName("My Publisher");
         publisher.setAddress("534 DeBeer");
         publisher.setCity("Pretoria");
         publisher.setState("Gauteng");
         publisher.setZip("2009");
-        publisherRepo.save(publisher);
+        Publisher savedPublisher = publisherRepo.save(publisher);
+
+        nlfSaved.setPublisher(savedPublisher);
+        noEJBSaved.setPublisher(savedPublisher);
+
+        authorRepo.save(sydneySaved);
+        authorRepo.save(rodSaved);
+        bookRepo.save(nlfSaved);
+        bookRepo.save(noEJBSaved);
+
+        System.out.println("In Bootstrap");
+        System.out.println("Author Count: " + authorRepo.count());
+        System.out.println("Book Count: " + bookRepo.count());
+
 
         System.out.println("Publisher count: " + publisherRepo.count());
     }
