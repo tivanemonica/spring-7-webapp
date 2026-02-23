@@ -48,6 +48,8 @@ public class BootstrapData implements CommandLineRunner {
 
         sydneySaved.getBooks().add(nlfSaved);
         rodSaved.getBooks().add(noEJBSaved);
+        nlfSaved.getAuthors().add(sydneySaved);
+        noEJBSaved.getAuthors().add(rodSaved);
 
         Publisher publisher = new Publisher();
         publisher.setPublisherName("My Publisher");
