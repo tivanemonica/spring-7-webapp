@@ -2,8 +2,10 @@ package guru.springframework.spring7webapp.bootstrap;
 
 import guru.springframework.spring7webapp.domain.Author;
 import guru.springframework.spring7webapp.domain.Book;
+import guru.springframework.spring7webapp.domain.Publisher;
 import guru.springframework.spring7webapp.repos.AuthorRepo;
 import guru.springframework.spring7webapp.repos.BookRepo;
+import guru.springframework.spring7webapp.repos.PublisherRepo;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -12,10 +14,12 @@ public class BootstrapData implements CommandLineRunner {
 
     private final AuthorRepo authorRepo;
     private final BookRepo bookRepo;
+    private final PublisherRepo publisherRepo;
 
-    public BootstrapData(AuthorRepo authorRepo, BookRepo bookRepo) {
+    public BootstrapData(AuthorRepo authorRepo, BookRepo bookRepo, PublisherRepo publisherRepo) {
         this.authorRepo = authorRepo;
         this.bookRepo = bookRepo;
+        this.publisherRepo = publisherRepo;
     }
 
     @Override
@@ -52,5 +56,14 @@ public class BootstrapData implements CommandLineRunner {
         System.out.println("Author Count: " + authorRepo.count());
         System.out.println("Book Count: " + bookRepo.count());
 
+        Publisher publisher = new Publisher();
+        publisher.setPublisherName("My Publisher");
+        publisher.setAddress("534 DeBeer");
+        publisher.setCity("Pretoria");
+        publisher.setState("Gauteng");
+        publisher.setZip("2009");
+        publisherRepo.save(publisher);
+
+        System.out.println("Publisher count: " + publisherRepo.count());
     }
 }
